@@ -44,7 +44,7 @@ spot-instance=[1/0]
 
 Enter Arguments: aws-key-pair-name=user-choice-key-pair-uswest1 s3-bucket-name=peachydb-test-bucket
 peachydb-stack-name=peachydb-teststack client-stack-name=peachydb-test-client-stack security-group-id=sg-2cc5c28c
-subnet-id=subnet-34233d12 aws-instance-type=m5.xlarge number-of-instances=1 ssh-location=03.102.20.36/32
+subnet-id=subnet-34233d12 aws-instance-type=m6i.xlarge number-of-instances=1 ssh-location=03.102.20.36/32
 spot-instance=1
 
 ```
