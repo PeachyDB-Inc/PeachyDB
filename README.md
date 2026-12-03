@@ -296,20 +296,12 @@ Currently, our product works only with i3 and i3en AWS instances for database se
 
 - **20.b.1)** We do not yet support Graviton-based r6gd instances for servers because their advertised SSD I/O characteristics are much worse than i3 instances. As a result, for data sets that do not fit in memory, they could perform much worse. If customers want this option, we can look into it at a later point. If your workload is more CPU-bound, these instances could help; we will have to check later if there is demand for these.
 
-- **20.c)** Client instances can be of one of the following AWS instance types:
-    - m5.large, m5n.large, m5a.large, m5ad.large,
-    - c5.large, c5n.large, c5a.large, c5ad.large,
-    - m5.xlarge, m5n.xlarge, m5a.xlarge, m5ad.xlarge,
-    - c5.xlarge, c5n.xlarge, c5a.xlarge, c5ad.xlarge,
-    - m5.2xlarge, m5n.2xlarge, m5a.2xlarge, m5ad.2xlarge,
-    - c5.2xlarge, c5n.2xlarge, c5a.2xlarge, c5ad.2xlarge,
-    - m5.4xlarge, m5n.4xlarge, m5a.4xlarge, m5ad.4xlarge,
-    - c5.4xlarge, c5n.4xlarge, c5a.4xlarge, c5ad.4xlarge,
-    - m5.8xlarge, m5n.8xlarge, m5a.8xlarge, m5ad.8xlarge,
-    - c5.9xlarge, c5n.9xlarge, c5a.8xlarge, c5ad.8xlarge,
-    - i3.large, i3.xlarge
+- **20.c)** Client instances can be of one of the following AWS instance types (range: .large to .8xlarge):
+  - m6i, m6a, c6i, c6a, r6i, r6a
+  - m7i, m7a, c7i, c7a, r7i, r7a, m7i-flex, c7i-flex
+  - m8i, m8a, c8i, c8a, r8i, r8a, m8i-flex, c8i-flex, r8i-flex
 
-  The above are the only kinds of instances supported for clients. Clients do not store any data and they can be SPOT instances if your application can tolerate instance stop/terminate. If you plan to run a lot of client threads, utilize an instance with a lot of cores. Carefully examine the tradeoffs of the different types before choosing a client type. c5n instances have the highest network I/O. You could utilize Spot instances but plan for Client instance termination/interruption.
+  The above are the only kinds of instances supported for clients. Clients do not store any data and they can be SPOT instances if your application can tolerate instance stop/terminate. If you plan to run a lot of client threads, utilize an instance with a lot of cores. Carefully examine the tradeoffs of the different types before choosing a client type. The list of instance types for clients is subject to change as AWS retires older instances and migrates to newer hardware. You could utilize Spot instances but plan for Client instance termination/interruption.
 
 - **20.c.1)** NOTE: Unlike server clusters, the client clusters can be augmented to become heterogeneous. In other words, a single client cluster may be composed of instances of different AWS instance types. This is not the case with the server cluster, which has to be homogeneous for now.
 
