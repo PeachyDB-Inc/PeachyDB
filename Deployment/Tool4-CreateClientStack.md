@@ -54,6 +54,7 @@ vpc-id=<aws-vps-id-name> s3-bucket-name=auto securty-group-id=auto subnet=auto
 ```
 - As indicated the above Client stack is created with a single m5.xlarge instance with an EC2 Spot Instance.
 - The server stack refered to by the client stack is indicated.
+- User provided AWS S3 bucket name must have a prefix 'peachydb-', in order to meet the IAM role security restrictions.
 - Please wait for the command to finish execution, do not Ctrl-C it (hitting Ctrl-C will not cancel the command, it has already been submitted to AWS), it might take a few minutes to create the stack.
 - Keep an eye on the CloudFormation Console, if it is taking too long most likely its because Spot Instances are not available, the above command can be tried without Spot Instances.
 - The Stack created has delete protection enabled to prevent accidental deletion, which has to be explicitly disabled if one were to delete the stack from the AWS console instead of the provided scripts.
