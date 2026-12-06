@@ -48,7 +48,7 @@ number-of-instances=3 number-of-coordinators=3 ssh-location=03.102.20.36/32 spot
 ```
 vpc-id=<aws-vps-id-name> s3-bucket-name=auto securty-group-id=auto subnet=auto
 ```
-- The above command will create a server stack in the us-west-2a region (as set in the environment variable on the Control Unit).
+- The above command will create a server stack in the us-west-2a region (the region in which the Control Unit was launched).
 - We are utilizing i3.2xlarge instances, total count is 3 and all 3 are co-ordinator nodes. We are utilizing Spot Instances in this example.
 - User provided AWS S3 bucket name as well as AWS Cloudformation Stack name must have a prefix 'peachydb-', in order to meet the IAM role security restrictions.
 - The first time a stack is created in an AWS region an AWS IAM Role Profile stack will be created first. The IAM role profile automatically created once per region is called PeachyDB-IAM-Role-Profile. Please do **NOT** delete this stack because it is utilized for IAM permissions and is created only once per AWS region and there after utilized for all server and client stack creations and other operations. If you delete it then the next time you create a stack the IAM role profile will have to be created again taking up several minutes.
