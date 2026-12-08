@@ -266,7 +266,7 @@ At the moment the product relies on k-safety. This implies that as long as more 
 - **12.f)** As indicated below, utilize AWS partition placement groups to mitigate correlated failures of multiple AWS instances.
 
 ## 13. Cluster Size Limit
-The current cluster size limit is 64 nodes. Although we have not stress tested clusters anywhere near 64 nodes yet to determine exact performance characteristics. Due to a single leader design, at the moment, the real gating factor for larger clusters is the network throughput. We have some improvements planned in this area. Due to this at the moment the cluster size that will work is much smaller.
+The current cluster size limit is 64 nodes. Although we have not stress tested clusters anywhere near 64 nodes yet to determine exact performance characteristics. Due to a single leader design, at the moment, the real gating factor for larger clusters is the network throughput. We have some improvements planned in this area. Additionally, AWS has packets per second limits based upon instance types. Due to this at the moment the cluster size that will work is much smaller.
 
 ## 14. Adding Nodes to the Cluster
 When adding more nodes to the cluster, plan on adding at least 3 or 4 nodes to evenly spread out the data. However, you have to add the nodes one by one. You can check its rough status periodically and even cancel the ongoing operation if you change your mind, although the further along you are, the more work is needed to cancel the operation, and it is better to avoid canceling. Also, add nodes to a cluster only after it has sufficient data (i.e., nodes are all atleast 25% (the more the better) full to their maximum capacity, else the product may not be able to come up with a good data redistribution).
